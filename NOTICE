@@ -1,0 +1,33 @@
+Easy Films
+Инструмент Академии «Спроси AI» для курса «Документальные ИИ-фильмы с телефона».
+https://sprosiai.academy/courses/ai-documentary-films
+
+Условия использования Easy Films приведены в LICENSE.
+
+Сторонние компоненты
+
+Репозиторий содержит исходники проекта и перечни зависимостей. Устанавливаемые
+программы и библиотеки сохраняют собственные лицензии. Состав и версии
+указаны в video/package.json, video/package-lock.json, tools/geo/package.json,
+tools/geo/package-lock.json и файлах video/requirements*.txt.
+
+Remotion и пакеты @remotion, версия 4.0.551
+Copyright © 2026 Remotion
+Условия использования зависят от категории пользователя и организации.
+Для организаций за пределами бесплатной лицензии нужна Company License.
+Условия установленной версии приведены в video/node_modules/remotion/LICENSE.md.
+Сведения о компонентах Remotion приведены в THIRD_PARTY_LICENSES.md
+в том же каталоге.
+https://www.remotion.dev/license
+https://www.remotion.dev/docs/license/pricing
+
+FFmpeg и ffprobe
+Условия зависят от состава и параметров сборки FFmpeg. Для кодирования
+видео Easy Films использует libx264. Исполняемые файлы в поставку не входят.
+https://ffmpeg.org/legal.html
+
+Для React, TypeScript, NumPy, средств обработки карт, распознавания речи
+и доступа к хранилищу действуют лицензии соответствующих пакетов.
+Уведомления об авторстве и тексты лицензий поставляются с ними.
+Условия на голоса, модели, медиаматериалы и облачные услуги определяются
+соответствующими правообладателями и поставщиками.

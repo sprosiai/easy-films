@@ -1,0 +1,50 @@
+name: Production readiness
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        type: choice
+        options: [lumean, gemini]
+        required: true
+      confirm:
+        description: Разрешаю проверку и тестовую запись в R2
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  job:
+    if: github.event.repository.private && github.repository_owner != 'sprosiai' && inputs.confirm && github.actor == github.repository_owner && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r video/requirements-storage.txt
+      - name: Проверить сервисы без заказа озвучки
+        run: python -m pipeline.check_services
+        env:
+          ALLOW_CHECK: "1"
+          PROVIDER: ${{ inputs.provider }}
+          LUMEAN_VOICE_ID: ${{ inputs.provider == 'lumean' && secrets.LUMEAN_VOICE_ID || '' }}
+          LUMEAN_API_KEY: ${{ inputs.provider == 'lumean' && secrets.LUMEAN_API_KEY || '' }}
+          GEMINI_API_KEY: ${{ inputs.provider == 'gemini' && secrets.GEMINI_API_KEY || '' }}
+          ALLOW_R2: "1"
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.2'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install -r video/requirements.txt
+          npm ci --prefix video --ignore-scripts
+          npm run typecheck --prefix video
+          python -m unittest discover -s tests

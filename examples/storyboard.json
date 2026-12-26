@@ -1,0 +1,12 @@
+{
+  "title": "Название главы",
+  "subtitle": "",
+  "leadS": 0.5,
+  "gaps": [],
+  "tracks": [],
+  "shots": [
+    {"start": 0, "kind": "video", "file": "clip.mp4", "source": "local:clip", "credit": "Собственная съёмка", "phrase": "Текст"},
+    {"start": 3.6, "kind": "image", "file": "image.png", "source": "local:image", "credit": "Собственное изображение", "xIn": 4},
+    {"start": 4.8, "kind": "animation", "scene": "Scene01", "anchors": [[4.8, 0], [6, 1.2]], "xIn": 4}
+  ]
+}
